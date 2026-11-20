@@ -5,26 +5,20 @@ export const skillCategories: SkillCategory[] = [
     id: "frontend",
     title: "Frontend",
     skills: [
-      { name: "HTML & CSS" },
-      { name: "JavaScript" },
-      { name: "TypeScript" },
       { name: "React" },
-      { name: "Vue.js" },
-      { name: "Nuxt.js" },
       { name: "Tailwind CSS" },
       { name: "Framer Motion" },
-      { name: "WebSocket" },
       { name: "Vite" },
-      { name: "Zod" },
+      { name: "HTML & CSS" },
     ],
   },
   {
     id: "backend",
     title: "Backend",
     skills: [
+      { name: "REST APIs" },
       { name: "Node.js" },
       { name: "Express.js" },
-      { name: "REST APIs" },
       { name: "Socket.IO" },
       { name: "JWT / OAuth2" },
     ],
@@ -32,7 +26,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "mobile",
     title: "Mobile",
-    skills: [{ name: "Flutter" }, { name: "Dart" }, { name: "Provider" }],
+    skills: [{ name: "Flutter" }, { name: "Provider" }],
   },
   {
     id: "database",
@@ -43,12 +37,10 @@ export const skillCategories: SkillCategory[] = [
     id: "languages",
     title: "Languages",
     skills: [
-      { name: "Dart" },
       { name: "JavaScript" },
       { name: "TypeScript" },
-      { name: "C" },
+      { name: "Dart" },
       { name: "C++" },
-      { name: "Python" },
     ],
   },
   {

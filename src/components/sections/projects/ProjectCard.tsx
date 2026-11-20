@@ -81,7 +81,7 @@ export default function ProjectCard({
       </p>
 
       <div className="relative mt-4 flex flex-wrap gap-1.5">
-        {project.techStack.slice(0, 4).map((tech) => (
+        {project.techStack.map((tech) => (
           <span
             key={tech}
             className="rounded-full bg-[rgb(var(--bg-elevated))] px-2.5 py-1 font-mono text-[11px] text-[rgb(var(--fg-muted))]"

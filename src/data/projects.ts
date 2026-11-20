@@ -3,12 +3,12 @@ import type { ProjectItem } from "@/types";
 export const projects: ProjectItem[] = [
   {
     id: "gst-invoicing-billing",
-    title: "GST Invoicing & Billing Platform",
-    tagline: "Production billing software trusted by real business clients",
+    title: "GST Invoicing & Billing App",
+    tagline: "A production Flutter app for real business clients",
     description:
-      "The GST invoicing and billing platform I built and maintain at Techrays Labs — live, in production, and used daily by real business clients.",
+      "Sole developer of the Flutter mobile app for a live GST invoicing and billing product at Techrays Labs, built from scratch with 150+ integrated REST APIs.",
     image: "",
-    techStack: ["Flutter", "Dart", "React", "TypeScript", "REST APIs"],
+    techStack: ["Flutter", "Dart", "REST APIs"],
     githubUrl: "",
     liveUrl: "",
     status: "live",
@@ -16,25 +16,33 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "personal-portfolio",
-    title: "Personal Portfolio",
+    title: "A responsive, animated developer portfolio",
     tagline:
       "A dark, immersive personal site with a fully custom design system",
     description:
-      "Built entirely from scratch — particle-driven backgrounds, scroll-reveal animations, and a fully custom design system. No templates, no UI library.",
+      "Designed and built from scratch — dark/light theme, animated sections, and a validated EmailJS contact form. Deployed on Vercel.",
     image: "",
-    techStack: ["React", "TypeScript", "Vite", "Framer Motion", "Custom CSS"],
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vite"],
     githubUrl: "https://github.com/anshul1910/portfolio",
     liveUrl: "https://anshuldhiman-dev.vercel.app",
     status: "live",
   },
   {
     id: "realtime-chat-app",
-    title: "Real-Time Chat Application",
-    tagline: "Real-time messaging built on WebSockets, from scratch",
+    title: "ChatSphere",
+    tagline: "Full stack real-time chat with presence and typing indicators",
     description:
-      "A real-time one-to-one and group chat app built on Socket.IO, with a React frontend and a Node/Express backend persisting messages in MongoDB.",
+      "A full stack real-time chat app — one-to-one and group messaging over Socket.IO, JWT auth, online presence, and persistent history in MongoDB.",
     image: "",
-    techStack: ["React", "Node.js", "Express.js", "MongoDB", "Socket.IO"],
+    techStack: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Socket.IO",
+      "JWT",
+      "Tailwind CSS",
+    ],
     githubUrl: "",
     liveUrl: "",
     status: "in-progress",

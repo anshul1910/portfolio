@@ -9,13 +9,13 @@ export const aboutTimeline = [
     year: "Feb 2025 — June 2025",
     title: "Programmer Analyst Intern, Techrays Labs",
     description:
-      "My first real seat on a product team. Built Flutter applications end to end and integrated REST APIs across Vue.js and Flutter projects, while picking up the habits that don't show up in a classroom — code review, version control discipline, and shipping on a sprint cycle.",
+      "My first real seat on a product team. Built Flutter app features, integrated REST APIs, and contributed to React, Node.js, and MongoDB web apps, while picking up the habits that don't show up in a classroom — code review and version control discipline.",
   },
   {
     year: "July 2025 — Present",
     title: "Programmer Analyst, Techrays Labs",
     description:
-      "Converted to full-time and became the sole developer across both platforms — Flutter mobile and React web — for a live GST invoicing and billing product now used by real business clients.",
+      "Converted to full-time as the sole developer of the Flutter mobile app for a live GST invoicing and billing product, built from scratch and used by real business clients.",
   },
 ];
 

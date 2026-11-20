@@ -9,7 +9,7 @@ export const profile = {
   linkedin: "https://linkedin.com/in/anshuldhiman19",
   resumeUrl: "/Anshul Dhiman.pdf",
   tagline:
-    "Full-stack engineer who ships production software — Flutter and React on the front end, Node.js and Express behind it. I've built and shipped a live GST billing platform handling 25+ integrated APIs for real business clients at Techrays Labs, and I'm always looking for the next hard problem worth solving.",
+    "Full-stack engineer who ships production software — Flutter for mobile, React and Node.js for the web. I built the Flutter app for a live GST billing platform at Techrays Labs from scratch, shipped ChatSphere end to end, and I'm always looking for the next hard problem worth solving.",
   shortTagline:
     "I build reliable software end to end — mobile apps in Flutter, web interfaces in React, and the backend systems that tie it all together.",
   rotatingPhrases: [
@@ -19,10 +19,10 @@ export const profile = {
     "Learning Everyday",
   ],
   summary:
-    "I'm a software engineer who ships production code, not just working demos — Flutter and React on the front end, Node.js and Express behind it. At Techrays Labs, I've owned a live GST invoicing platform end to end, from UI to 25+ integrated APIs, used daily by real business clients. I care about the parts of engineering that make software actually reliable — the validation that catches the edge case, the API that fails loudly instead of silently, the UI that holds up whether you're on a phone or a laptop.",
+    "I'm a software engineer who ships production code, not just working demos — Flutter on mobile, React and Node.js on the web. At Techrays Labs, I'm the sole developer of the Flutter app for a live GST invoicing platform, built from scratch and used by real business clients, with 150+ integrated APIs. Outside work, I built and deployed ChatSphere, a full stack real-time chat app. I care about the parts of engineering that make software reliable — the validation that catches the edge case, the API that fails loudly instead of silently, the UI that holds up on any screen.",
   stats: [
     { label: "Years Experience", value: "1+" },
-    { label: "APIs Integrated", value: "25+" },
+    { label: "APIs Integrated", value: "150+" },
     { label: "Technologies", value: "20+" },
     { label: "LeetCode Solved", value: "125+" },
   ],

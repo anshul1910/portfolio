@@ -4,12 +4,9 @@ import {
   SiHtml5,
   SiReact,
   SiTypescript,
-  SiVuedotjs,
-  SiNuxt,
   SiTailwindcss,
   SiFramer,
   SiVite,
-  SiZod,
   SiNodedotjs,
   SiExpress,
   SiSocketdotio,
@@ -22,7 +19,6 @@ import {
   SiPostman,
   SiAndroidstudio,
   SiFigma,
-  SiPython,
   SiCplusplus,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
@@ -33,12 +29,9 @@ export const SKILL_ICONS: Record<string, IconType> = {
   "HTML & CSS": SiHtml5,
   React: SiReact,
   TypeScript: SiTypescript,
-  "Vue.js": SiVuedotjs,
-  "Nuxt.js": SiNuxt,
   "Tailwind CSS": SiTailwindcss,
   "Framer Motion": SiFramer,
   Vite: SiVite,
-  Zod: SiZod,
   "Node.js": SiNodedotjs,
   "Express.js": SiExpress,
   "Socket.IO": SiSocketdotio,
@@ -52,7 +45,6 @@ export const SKILL_ICONS: Record<string, IconType> = {
   Postman: SiPostman,
   "Android Studio": SiAndroidstudio,
   Figma: SiFigma,
-  Python: SiPython,
   "C++": SiCplusplus,
 };
 
@@ -61,7 +53,6 @@ export const FALLBACK_ICONS: Record<string, IconType> = {
   "REST APIs": Webhook as IconType,
   Provider: Boxes as IconType,
   "Agile/Scrum": RefreshCw as IconType,
-  C: Code2 as IconType,
 };
 
 export function getSkillIcon(name: string): IconType {
