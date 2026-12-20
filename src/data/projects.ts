@@ -23,7 +23,8 @@ export const projects: ProjectItem[] = [
       "A dark, immersive personal site with a fully custom design system",
     description:
       "Designed and built from scratch — dark/light theme, animated sections, and a validated EmailJS contact form. Deployed on Vercel.",
-    image: "",
+    image: "/projects/portfolio-light.png",
+    imageDark: "/projects/portfolio-dark.png",
     techStack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vite"],
     githubUrl: "https://github.com/anshul1910/portfolio",
     liveUrl: "https://anshuldhiman-dev.vercel.app",
@@ -36,7 +37,8 @@ export const projects: ProjectItem[] = [
     tagline: "Full stack real-time chat with presence and typing indicators",
     description:
       "A full stack real-time chat app — one-to-one and group messaging over Socket.IO, JWT auth, online presence, and persistent history in MongoDB.",
-    image: "",
+    image: "/projects/chatsphere-light.png",
+    imageDark: "/projects/chatsphere-dark.png",
     techStack: [
       "React",
       "Node.js",

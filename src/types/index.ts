@@ -30,6 +30,7 @@ export interface ProjectItem {
   tagline: string;
   description: string;
   image: string;
+  imageDark?: string;
   techStack: string[];
   githubUrl?: string;
   liveUrl?: string;

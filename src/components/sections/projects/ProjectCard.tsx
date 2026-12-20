@@ -27,7 +27,7 @@ export default function ProjectCard({
       className={featured ? "project feature" : "project"}
       onPointerMove={onMove}
     >
-      <div className="shot">
+      <div className={project.image ? "shot has-img" : "shot"}>
         <ProjectVisual project={project} />
       </div>
       <div className="p-body">
