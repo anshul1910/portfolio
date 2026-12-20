@@ -1,14 +1,15 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import AmbientBackground from "@/components/shared/AmbientBackground";
 
 export default function MainLayout() {
   return (
-    <div className="relative flex min-h-screen flex-col">
-      <AmbientBackground />
+    <div className="flex min-h-screen flex-col">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <Outlet />
       </main>
       <Footer />

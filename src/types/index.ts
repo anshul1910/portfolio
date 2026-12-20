@@ -35,6 +35,8 @@ export interface ProjectItem {
   liveUrl?: string;
   status: "live" | "in-progress" | "archived";
   badge?: string;
+  shortTitle?: string;
+  note?: string;
 }
 
 export interface HeroStat {

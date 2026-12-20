@@ -13,6 +13,8 @@ export const projects: ProjectItem[] = [
     liveUrl: "",
     status: "live",
     badge: "Company Project",
+    shortTitle: "GST billing app (Flutter)",
+    note: "Source code is private to the company.",
   },
   {
     id: "personal-portfolio",
@@ -26,6 +28,7 @@ export const projects: ProjectItem[] = [
     githubUrl: "https://github.com/anshul1910/portfolio",
     liveUrl: "https://anshuldhiman-dev.vercel.app",
     status: "live",
+    shortTitle: "Developer portfolio",
   },
   {
     id: "realtime-chat-app",
@@ -46,5 +49,6 @@ export const projects: ProjectItem[] = [
     githubUrl: "",
     liveUrl: "",
     status: "in-progress",
+    shortTitle: "ChatSphere (Socket.IO)",
   },
 ];

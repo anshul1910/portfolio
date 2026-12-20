@@ -1,190 +1,95 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Moon, Sun, FileDown } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/shared/BrandIcons";
 import { NAV_LINKS } from "@/constants/navigation";
 import { profile } from "@/data/profile";
 import { useTheme } from "@/hooks/useTheme";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { cn } from "@/utils/cn";
 
 const SECTION_IDS = NAV_LINKS.map((l) => l.href.replace("#", ""));
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const activeId = useActiveSection(SECTION_IDS);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
     };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "py-3" : "py-5",
-      )}
-    >
-      <div
-        className={cn(
-          "mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 transition-all duration-300 sm:px-6",
-          scrolled ? "glass shadow-lg shadow-black/3" : "bg-transparent",
-        )}
-      >
-        <a
-          href="#home"
-          className="font-display flex h-11 items-center gap-2 text-base font-bold tracking-tight"
-        >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-500 font-mono text-sm text-white">
-            AD
-          </span>
-          <span className="hidden sm:inline">Anshul Dhiman</span>
+    <header className="nav">
+      <div className="wrap">
+        <a className="mark" href="#home" aria-label={`${profile.name}, back to top`}>
+          <b>AD</b>
+          <span>{profile.name}</span>
         </a>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-          {NAV_LINKS.map((link) => {
-            const id = link.href.replace("#", "");
-            const isActive = activeId === id;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                  isActive
-                    ? "text-[rgb(var(--fg))]"
-                    : "text-[rgb(var(--fg-muted))] hover:text-[rgb(var(--fg))]",
-                )}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    className="absolute inset-0 rounded-full bg-[rgb(var(--bg-elevated))]"
-                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                  />
-                )}
-                <span className="relative">{link.label}</span>
+        <nav aria-label="Primary">
+          <ul className={menuOpen ? "links open" : "links"} id="primary-links">
+            {NAV_LINKS.map((link) => {
+              const id = link.href.replace("#", "");
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    aria-current={activeId === id ? "true" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+            <li className="menu-extra">
+              <a href={profile.resumeUrl} download>
+                <FileDown aria-hidden="true" /> Resume
               </a>
-            );
-          })}
+            </li>
+            <li className="menu-extra">
+              <a href={profile.github} target="_blank" rel="noreferrer">
+                <GithubIcon width={16} height={16} /> GitHub
+              </a>
+            </li>
+            <li className="menu-extra">
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                <LinkedinIcon width={16} height={16} /> LinkedIn
+              </a>
+            </li>
+          </ul>
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub profile"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[rgb(var(--fg-muted))] transition-colors hover:bg-[rgb(var(--bg-elevated))] hover:text-[rgb(var(--fg))]"
+        <div className="tools">
+          <button
+            className="icon-btn"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={
+              theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+            }
           >
-            <GithubIcon width={18} height={18} />
-          </a>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn profile"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[rgb(var(--fg-muted))] transition-colors hover:bg-[rgb(var(--bg-elevated))] hover:text-[rgb(var(--fg))]"
-          >
-            <LinkedinIcon width={18} height={18} />
+            {theme === "dark" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+          </button>
+          <a className="btn btn-primary" href="#contact">
+            Hire me
           </a>
           <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="relative flex h-9 w-9 items-center justify-center rounded-full text-[rgb(var(--fg-muted))] transition-colors hover:bg-[rgb(var(--bg-elevated))] hover:text-[rgb(var(--fg))]"
+            className="icon-btn menu-btn"
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="primary-links"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={theme}
-                initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
-                transition={{ duration: 0.25 }}
-                className="flex"
-              >
-                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-              </motion.span>
-            </AnimatePresence>
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
-          <a
-            href={profile.resumeUrl}
-            download
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-[rgb(var(--border))] px-4 text-sm font-medium text-[rgb(var(--fg))] transition-colors hover:border-accent-500/60 hover:bg-[rgb(var(--bg-elevated))]"
-          >
-            <FileDown size={15} />
-            Resume
-          </a>
         </div>
-
-        <button
-          className="flex h-10 w-10 items-center justify-center rounded-full text-[rgb(var(--fg))] lg:hidden"
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
       </div>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="mx-4 mt-3 lg:hidden"
-          >
-            <div className="flex flex-col gap-1 rounded-3xl border border-[rgb(var(--border))] bg-[rgb(var(--card)/0.92)] backdrop-blur-xl p-4">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-xl px-4 py-3 text-sm font-medium text-[rgb(var(--fg-muted))] transition-colors hover:bg-[rgb(var(--bg-elevated))] hover:text-[rgb(var(--fg))]"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <div className="mt-2 flex items-center justify-between border-t border-[rgb(var(--border))] px-4 pt-4">
-                <div className="flex items-center gap-3">
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="GitHub"
-                  >
-                    <GithubIcon width={18} height={18} />
-                  </a>
-                  <a
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="LinkedIn"
-                  >
-                    <LinkedinIcon width={18} height={18} />
-                  </a>
-                </div>
-                <button onClick={toggleTheme} aria-label="Toggle theme">
-                  {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }
