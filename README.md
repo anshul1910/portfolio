@@ -1,6 +1,6 @@
 # Anshul Dhiman — Portfolio
 
-A premium, animated personal portfolio built with React 19, TypeScript, Vite, Tailwind CSS v4, and Framer Motion.
+A personal portfolio built with React 19, TypeScript, Vite, Tailwind CSS v4, and Framer Motion.
 
 **Live site:** [anshuldhiman-dev.vercel.app](https://anshuldhiman-dev.vercel.app/)
 
@@ -8,16 +8,16 @@ A premium, animated personal portfolio built with React 19, TypeScript, Vite, Ta
 
 ## Features
 
+- **Ledger-style design system** — paper-and-ballpoint-blue palette, Bricolage Grotesque / Instrument Sans / IBM Plex Mono, sticky left-rail section titles
 - **Dark / light theme** — persisted to `localStorage`, no flash on load
-- **Animated loading screen** with a gradient progress line
-- **Sticky glassmorphism navbar** — active-section highlighting, scroll progress bar, animated mobile menu
-- **Hero** with a terminal-style typing effect and an ambient background
-- **About** — two-column layout with an animated career timeline
-- **Experience** — animated vertical timeline
-- **Skills** — tabbed categories with real technology icons (via `react-icons`)
-- **Projects** — tilt/glow project cards with live mouse-tracking, Code and Live Demo links
+- **Hero** — heavy condensed name, typing effect, and a tilted "Developer profile" sheet that straightens on hover, with count-up figures
+- **About** — summary, fact list and an education/career timeline
+- **Experience** — expandable role rows (native `<details>`, keyboard friendly)
+- **Skills** — grouped by category
+- **Projects** — cards with real light/dark screenshots, cursor spotlight, GitHub and live links
 - **Contact** — form built with React Hook Form + Zod validation, wired to [EmailJS](https://emailjs.com) (falls back to a `mailto:` link if EmailJS isn't configured)
-- **Route-based code splitting**, accessible semantic markup, and full keyboard navigation support
+- **Accessible by default** — skip link, visible focus states, semantic markup, reduced-motion support
+- **Route-based code splitting** for the 404 page
 
 ## Tech Stack
 
@@ -86,11 +86,11 @@ src/
 ├── components/
 │   ├── layout/       # Navbar, Footer, MainLayout
 │   ├── sections/      # One folder per page section (hero, about, experience, skills, projects, contact)
-│   ├── shared/        # SectionHeading, LoadingScreen, BrandIcons
+│   ├── shared/        # Section (ledger rail), CountUp, BrandIcons
 │   └── ui/            # Reusable design-system primitives (Button, etc.)
 ├── contexts/           # ThemeProvider
 ├── data/               # All site content — profile.ts, experience.ts, projects.ts, skills.ts, about.ts
-├── hooks/               # useActiveSection, useScrollProgress, useRotatingText, useTilt
+├── hooks/               # useActiveSection, useRotatingText, useTheme
 ├── pages/               # HomePage, NotFoundPage
 ├── services/            # contact.ts (EmailJS integration)
 ├── types/               # Shared TypeScript interfaces
@@ -98,6 +98,12 @@ src/
 ```
 
 To update site content — name, bio, work history, projects, skills — edit the files in `src/data/`. Nothing else needs to change; every section reads from there.
+
+Other files to keep in sync when content changes:
+
+- `public/Anshul_Dhiman_Resume.pdf` — the resume behind the Download buttons (path set in `profile.resumeUrl`)
+- `public/projects/` — project screenshots (light and dark). Retake them if the UI they show changes
+- `public/og-image.png` — social preview image (1200×630)
 
 ## Deployment
 

@@ -21,3 +21,9 @@ export const aboutTimeline = [
 
 export const careerGoals =
   "Short term, I'm focused on going deeper into backend engineering and system design — the skills that let software hold up once real users depend on it. Longer term, I want to keep growing as a well-rounded engineer, whether that's a full-stack role, a backend-focused one, or something in between — I care more about building good software than about which exact part of the stack I'm doing it in.";
+
+export const aboutFacts = [
+  { label: "Working on", value: "A Flutter app for a live GST invoicing platform, as the sole developer" },
+  { label: "Education", value: "B.Tech in Computer Science, Uttaranchal University, 8.38 CGPA" },
+  { label: "Also built", value: "ChatSphere, a full stack real-time chat app" },
+];

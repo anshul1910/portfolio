@@ -30,11 +30,14 @@ export interface ProjectItem {
   tagline: string;
   description: string;
   image: string;
+  imageDark?: string;
   techStack: string[];
   githubUrl?: string;
   liveUrl?: string;
   status: "live" | "in-progress" | "archived";
   badge?: string;
+  shortTitle?: string;
+  note?: string;
 }
 
 export interface HeroStat {

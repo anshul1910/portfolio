@@ -1,21 +1,19 @@
 import { projects } from "@/data/projects";
-import SectionHeading from "@/components/shared/SectionHeading";
+import Section from "@/components/shared/Section";
 import ProjectCard from "./ProjectCard";
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="relative mx-auto max-w-6xl px-6 py-28">
-      <SectionHeading
-        eyebrow="04 — Projects"
-        title="Selected work"
-        description="Systems and products I've designed and built end to end."
-      />
-
-      <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <Section
+      id="projects"
+      title="Projects"
+      hint="Systems and products I've built end to end."
+    >
+      <div className="projects">
         {projects.map((project, i) => (
-          <ProjectCard key={project.id} project={project} index={i} />
+          <ProjectCard key={project.id} project={project} featured={i === 0} />
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

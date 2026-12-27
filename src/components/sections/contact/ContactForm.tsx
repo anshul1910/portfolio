@@ -1,33 +1,10 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { motion } from "framer-motion";
 import { Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { contactSchema, type ContactFormValues } from "@/utils/contactSchema";
 import { submitContactForm } from "@/services/contact";
-import { cn } from "@/utils/cn";
-
-const fields: {
-  name: keyof ContactFormValues;
-  label: string;
-  placeholder: string;
-  type: "text" | "email" | "textarea";
-}[] = [
-  { name: "name", label: "Name", placeholder: "Jane Doe", type: "text" },
-  {
-    name: "email",
-    label: "Email",
-    placeholder: "jane@company.com",
-    type: "email",
-  },
-  {
-    name: "subject",
-    label: "Subject",
-    placeholder: "Let's work together",
-    type: "text",
-  },
-];
 
 export default function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
@@ -44,11 +21,10 @@ export default function ContactForm() {
       const result = await submitContactForm(values);
       if (result.status === "sent") {
         toast.success("Message sent — I'll get back to you soon.");
-        reset();
       } else {
         toast.info("Opening your email client to send this message.");
-        reset();
       }
+      reset();
     } catch (err) {
       console.error(err);
       toast.error(
@@ -59,95 +35,95 @@ export default function ContactForm() {
     }
   };
 
+  const err = (name: keyof ContactFormValues) => errors[name]?.message;
+  const invalid = (name: keyof ContactFormValues) =>
+    errors[name] ? true : undefined;
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {fields.slice(0, 2).map((field) => (
-          <div key={field.name}>
-            <label htmlFor={field.name} className="text-sm font-medium">
-              {field.label}
-            </label>
-            <input
-              id={field.name}
-              type={field.type}
-              placeholder={field.placeholder}
-              {...register(field.name)}
-              className={cn(
-                "mt-2 h-11 w-full rounded-xl border bg-[rgb(var(--bg-elevated))] px-4 text-sm outline-none transition-colors focus:border-accent-500",
-                errors[field.name]
-                  ? "border-red-500"
-                  : "border-[rgb(var(--border))]",
-              )}
-            />
-            {errors[field.name] && (
-              <p className="mt-1.5 text-xs text-red-500">
-                {errors[field.name]?.message}
-              </p>
-            )}
-          </div>
-        ))}
+    <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+      <div className="two">
+        <div className="field">
+          <label htmlFor="name">Name</label>
+          <input
+            id="name"
+            type="text"
+            autoComplete="name"
+            placeholder="Jane Doe"
+            aria-invalid={invalid("name")}
+            aria-describedby={err("name") ? "name-error" : undefined}
+            {...register("name")}
+          />
+          {err("name") && (
+            <p className="err" id="name-error">
+              {err("name")}
+            </p>
+          )}
+        </div>
+        <div className="field">
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            placeholder="jane@company.com"
+            aria-invalid={invalid("email")}
+            aria-describedby={err("email") ? "email-error" : undefined}
+            {...register("email")}
+          />
+          {err("email") && (
+            <p className="err" id="email-error">
+              {err("email")}
+            </p>
+          )}
+        </div>
       </div>
 
-      <div>
-        <label htmlFor="subject" className="text-sm font-medium">
-          Subject
-        </label>
+      <div className="field">
+        <label htmlFor="subject">Subject</label>
         <input
           id="subject"
           type="text"
           placeholder="Let's work together"
+          aria-invalid={invalid("subject")}
+          aria-describedby={err("subject") ? "subject-error" : undefined}
           {...register("subject")}
-          className={cn(
-            "mt-2 h-11 w-full rounded-xl border bg-[rgb(var(--bg-elevated))] px-4 text-sm outline-none transition-colors focus:border-accent-500",
-            errors.subject ? "border-red-500" : "border-[rgb(var(--border))]",
-          )}
         />
-        {errors.subject && (
-          <p className="mt-1.5 text-xs text-red-500">
-            {errors.subject.message}
+        {err("subject") && (
+          <p className="err" id="subject-error">
+            {err("subject")}
           </p>
         )}
       </div>
 
-      <div>
-        <label htmlFor="message" className="text-sm font-medium">
-          Message
-        </label>
+      <div className="field">
+        <label htmlFor="message">Message</label>
         <textarea
           id="message"
           rows={5}
-          placeholder="Tell me a bit about your project or idea..."
+          placeholder="Tell me a bit about your project or idea."
+          aria-invalid={invalid("message")}
+          aria-describedby={err("message") ? "message-error" : undefined}
           {...register("message")}
-          className={cn(
-            "mt-2 w-full resize-none rounded-xl border bg-[rgb(var(--bg-elevated))] px-4 py-3 text-sm outline-none transition-colors focus:border-accent-500",
-            errors.message ? "border-red-500" : "border-[rgb(var(--border))]",
-          )}
         />
-        {errors.message && (
-          <p className="mt-1.5 text-xs text-red-500">
-            {errors.message.message}
+        {err("message") && (
+          <p className="err" id="message-error">
+            {err("message")}
           </p>
         )}
       </div>
 
-      <motion.button
-        type="submit"
-        disabled={submitting}
-        whileTap={{ scale: 0.97 }}
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent-500 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(99,102,241,0.25)] transition-all hover:shadow-[0_0_28px_-4px_rgba(99,102,241,0.65)] disabled:opacity-70"
-      >
+      <button className="btn btn-primary" type="submit" disabled={submitting}>
         {submitting ? (
           <>
-            <Loader2 size={16} className="animate-spin" />
-            Sending...
+            <Loader2 className="animate-spin" aria-hidden="true" />
+            Sending…
           </>
         ) : (
           <>
-            Send Message
-            <Send size={15} />
+            Send message <Send aria-hidden="true" />
           </>
         )}
-      </motion.button>
+      </button>
     </form>
   );
 }

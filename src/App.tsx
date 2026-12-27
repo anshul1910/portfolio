@@ -5,7 +5,6 @@ import { Toaster } from "sonner";
 import { ThemeProvider } from "@/contexts/theme-context";
 import MainLayout from "@/layouts/MainLayout";
 import HomePage from "@/pages/HomePage";
-import LoadingScreen from "@/components/shared/LoadingScreen";
 
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 
@@ -23,7 +22,6 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <LoadingScreen />
         <BrowserRouter>
           <Routes>
             <Route element={<MainLayout />}>

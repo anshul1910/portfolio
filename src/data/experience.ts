@@ -10,7 +10,7 @@ export const experienceItems: ExperienceItem[] = [
     responsibilities: [
       "Sole developer of the Flutter mobile app for a production GST invoicing and billing product, built from scratch and used by real business clients",
       "Integrated 150+ REST APIs covering OTP authentication, invoices, credit/debit notes, delivery challans, e-invoice and e-way bill generation, payments, inventory and reports, with error handling for failed and invalid responses",
-      "Built 25+ screens and modules, including dashboard, onboarding, listing and create/edit flows for 8 GST document types, parties, payments, product inventory and reports, with responsive layouts",
+      "Built 40+ screens and modules, including dashboard, onboarding, listing and create/edit flows for 8 GST document types, parties, payments, product inventory and reports, with responsive layouts",
       "Own the full mobile release cycle: feature development, bug fixes, testing, and builds",
       "Work with backend, design, and QA teams in weekly Agile/Scrum sprints",
     ],
