@@ -53,6 +53,8 @@ export const skillCategories: SkillCategory[] = [
       { name: "Android Studio" },
       { name: "Agile/Scrum" },
       { name: "Figma" },
+      { name: "Vercel" },
+      { name: "Render" },
     ],
   },
 ];

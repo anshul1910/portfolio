@@ -41,6 +41,7 @@ export const projects: ProjectItem[] = [
     imageDark: "/projects/chatsphere-dark.png",
     techStack: [
       "React",
+      "TypeScript",
       "Node.js",
       "Express.js",
       "MongoDB",

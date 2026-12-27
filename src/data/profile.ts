@@ -7,7 +7,7 @@ export const profile = {
   phone: "+91 8077615676",
   github: "https://github.com/anshul1910",
   linkedin: "https://linkedin.com/in/anshuldhiman19",
-  resumeUrl: "/Anshul Dhiman.pdf",
+  resumeUrl: "/Anshul_Dhiman_Resume.pdf",
   tagline:
     "Full-stack engineer who ships production software — Flutter for mobile, React and Node.js for the web. I built the Flutter app for a live GST billing platform at Techrays Labs from scratch, shipped ChatSphere end to end, and I'm always looking for the next hard problem worth solving.",
   shortTagline:
@@ -26,6 +26,6 @@ export const profile = {
     { label: "Screens and modules built", value: "40+" },
     { label: "GST document types handled", value: "8" },
     { label: "LeetCode problems solved", value: "125+" },
-    { label: "Years of experience", value: "1.5+" },
+    { label: "Years of experience", value: "~2" },
   ],
 };
