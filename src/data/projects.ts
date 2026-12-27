@@ -48,9 +48,9 @@ export const projects: ProjectItem[] = [
       "JWT",
       "Tailwind CSS",
     ],
-    githubUrl: "",
-    liveUrl: "",
-    status: "in-progress",
+    githubUrl: "https://github.com/anshul1910/chatsphere-frontend",
+    liveUrl: "https://chatsphere-live.vercel.app",
+    status: "live",
     shortTitle: "ChatSphere (Socket.IO)",
   },
 ];
